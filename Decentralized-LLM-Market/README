@@ -1,0 +1,204 @@
+# Decentralized AI Model Marketplace Contract
+
+## Overview
+The **Decentralized AI Model Marketplace Contract** is a comprehensive smart contract built on the Stacks blockchain that enables seamless trading, licensing, and access management for AI models. This contract provides a secure, transparent, and decentralized platform where model owners can monetize their AI models and users can purchase access rights with flexible pricing and revenue sharing mechanisms.
+
+## Key Features
+### Core Functionality
+
+- **Model Registration**: Register new AI models with customizable metadata including name, description, and access costs
+- **Model Swapping**: Execute instant model swaps with automatic fee distribution and payment processing
+- **User Account Management**: Deposit and withdraw STX funds with real-time balance tracking
+- **Access Control**: Grant and manage model access permissions with purchase history tracking
+- **Batch Operations**: Process multiple model swaps efficiently in a single transaction
+- **Analytics Tracking**: Monitor model performance with comprehensive usage statistics
+
+### Security Features
+
+- **Role-Based Access Control**: Distinct authorization levels for users, model owners, and contract deployers
+- **Input Validation**: Comprehensive validation for all user inputs and transaction amounts
+- **Fund Safety**: Emergency recovery mechanism for users when marketplace is suspended
+- **Transaction Integrity**: Detailed transaction logging and revenue tracking
+- **Suspension Mechanism**: Admin ability to suspend operations during emergencies
+
+### Financial Features
+
+- **Configurable Fee Structure**: Adjustable platform fee percentage (0-10%) with real-time calculation
+- **Revenue Sharing**: Automatic fund distribution between platform and model owners
+- **Balance Management**: Detailed user balance tracking including deposits, spending, and withdrawals
+- **Revenue Analytics**: Track total platform revenue and model-specific earnings
+
+## Contract Architecture
+
+### Data Structures
+
+#### 1. AIModelRegistry
+Stores comprehensive information about registered AI models:
+- Model identification and metadata
+- Owner information and status
+- Pricing and revenue tracking
+- Creation and update timestamps
+
+#### 2. UserMarketplaceBalances
+Maintains financial records for each user:
+- Available balance for transactions
+- Total deposited and spent amounts
+- Transaction history timestamps
+
+#### 3. UserActiveModelAssignments
+Tracks current model assignments for users:
+- Currently active model
+- Assignment timestamps
+- Previous model history
+
+#### 4. UserModelAccessPermissions
+Records access rights and usage patterns:
+- Access validity status
+- Purchase and access history
+- Total swaps per model
+
+#### 5. ModelUsageAnalytics
+Performance and usage metrics:
+- Unique user count
+- Total revenue generated
+- Average daily swaps
+- Last transaction timestamp
+
+## Function Categories
+
+### Administrative Functions
+- `SuspendMarketplaceOperations()` - Pause all marketplace activities
+- `ResumeMarketplaceOperations()` - Resume marketplace operations
+- `UpdatePlatformFeePercentage()` - Adjust platform fee (max 10%)
+- `WithdrawAccumulatedPlatformRevenue()` - Collect platform earnings
+
+### Model Management
+- `RegisterNewAIModel()` - Add new model to marketplace
+- `UpdateExistingAIModel()` - Modify model configuration
+- `InitializeMarketplaceWithDefaultModels()` - Bootstrap with foundational models
+
+### User Financial Operations
+- `DepositFundsToMarketplace()` - Add STX funds to account
+- `WithdrawFundsFromMarketplace()` - Remove STX funds from account
+- `EmergencyFundRecovery()` - Recover funds during suspension
+
+### Model Swapping
+- `ExecuteModelSwap()` - Swap to a different AI model
+- `ExecuteBatchModelSwaps()` - Execute multiple swaps at once
+
+### Query Functions (Read-Only)
+- `GetAIModelDetails()` - Retrieve model information
+- `GetUserAvailableBalance()` - Check user balance
+- `GetUserAssignedModel()` - Get current model assignment
+- `CheckModelAccessPermission()` - Verify access rights
+- `GetMarketplaceStatistics()` - View overall platform metrics
+- `GetModelAnalyticsData()` - Access model performance data
+
+## Constants & Configuration
+
+### System Limits
+- **Minimum Model Cost**: 0.1 STX (u100000 microSTX)
+- **Maximum Platform Fee**: 10% (u1000 basis points)
+- **Default Platform Fee**: 2.5% (u250 basis points)
+- **Maximum Batch Operations**: 10 models per batch
+
+### Naming Constraints
+- **Model Name**: Max 50 ASCII characters
+- **Model Description**: Max 200 ASCII characters
+
+## Error Handling
+
+The contract implements robust error handling with descriptive error codes:
+
+| Error Code | Constant | Description |
+|-----------|----------|-------------|
+| u100 | ERR-UNAUTHORIZED-USER-ACCESS | Unauthorized access attempt |
+| u101 | ERR-MODEL-NOT-FOUND-IN-REGISTRY | Model doesn't exist |
+| u102 | ERR-INSUFFICIENT-USER-FUNDS | Insufficient balance for transaction |
+| u103 | ERR-INVALID-TRANSACTION-AMOUNT | Invalid transaction amount |
+| u104 | ERR-MODEL-ALREADY-REGISTERED | Model already exists |
+| u105 | ERR-CANNOT-SWAP-IDENTICAL-MODEL | Cannot swap to same model |
+| u106 | ERR-MARKETPLACE-OPERATIONS-SUSPENDED | Marketplace is suspended |
+| u107 | ERR-INVALID-MODEL-IDENTIFIER-FORMAT | Invalid model ID |
+| u108 | ERR-MODEL-CURRENTLY-INACTIVE | Model is inactive |
+| u109 | ERR-BATCH-OPERATION-LIMIT-EXCEEDED | Batch size too large |
+| u110 | ERR-INSUFFICIENT-USER-BALANCE-FOR-WITHDRAWAL | Cannot withdraw amount |
+| u111 | ERR-ONLY-MODEL-OWNER-AUTHORIZED | Only owner can modify |
+| u112 | ERR-FEE-PERCENTAGE-EXCEEDS-MAXIMUM | Fee too high |
+| u113 | ERR-INVALID-INPUT-DATA-PROVIDED | Invalid input data |
+
+## Usage Examples
+
+### Register a New Model
+```lisp
+(contract-call? .AI-Model-Marketplace RegisterNewAIModel
+  "GPT-4 Advanced"
+  "State-of-the-art language model for complex reasoning"
+  u2000000)
+```
+
+### Deposit Funds
+```lisp
+(contract-call? .AI-Model-Marketplace DepositFundsToMarketplace
+  u1000000)
+```
+
+### Execute Model Swap
+```lisp
+(contract-call? .AI-Model-Marketplace ExecuteModelSwap
+  u1)
+```
+
+### Check User Balance
+```lisp
+(contract-call? .AI-Model-Marketplace GetUserAvailableBalance
+  tx-sender)
+```
+
+### Get Marketplace Statistics
+```lisp
+(contract-call? .AI-Model-Marketplace GetMarketplaceStatistics)
+```
+
+## Security Considerations
+
+1. **Access Control**: Only contract deployer can perform administrative functions
+2. **Input Validation**: All inputs are validated before processing
+3. **Fund Protection**: All STX transfers are atomic and protected
+4. **Emergency Mechanism**: Marketplace can be suspended and funds recovered
+5. **Transparent Fees**: All fees are calculated and tracked transparently
+
+## Deployment Checklist
+
+-  Test all core functions in testnet environment
+-  Verify fee calculations with various transaction amounts
+-  Test emergency recovery mechanism
+-  Validate batch operation limits
+-  Confirm access control restrictions
+-  Audit financial transaction flows
+-  Load test with multiple concurrent users
+-  Set appropriate initial platform fee
+-  Initialize default models
+-  Document deployment parameters
+
+## Gas Optimization
+
+The contract implements several optimization strategies:
+
+- **Efficient Data Structures**: Maps are indexed by principal and model ID for quick lookups
+- **Batch Operations**: Support for multiple swaps in single transaction
+- **Lazy Initialization**: Balance records created on-demand
+- **Private Utilities**: Reusable helper functions reduce code duplication
+
+## Future Enhancements
+
+Potential features for future versions:
+
+- Model rating and review system
+- Subscription-based access models
+- Tiered pricing structures
+- Model versioning and updates
+- Cross-chain model sharing
+- Advanced analytics dashboard
+- Model bundling and packages
+- Automated revenue distribution
